@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#182e29"><meta name="description" content="不学英语：用一点时间，记住一点英语。离线词库、间隔复习与多种练习。">
+<link rel="manifest" href="./manifest.webmanifest"><link rel="icon" href="./assets/icon-192.png"><link rel="apple-touch-icon" href="./assets/icon-192.png"><link rel="stylesheet" href="./styles.css"><title>不学英语 · 词汇练习</title>
+</head><body>
+<a class="skip" href="#view">跳到内容</a>
+<div class="shell">
+<aside class="rail" aria-label="主导航">
+<a href="#home" class="brand" aria-label="不学英语，回到今日"><span class="logo" aria-hidden="true">不</span><span><strong>不学英语</strong><small>单词练习簿</small></span></a>
+<nav id="nav"><a data-page="home" href="#home"><span aria-hidden="true">◈</span>今日</a><a data-page="learn" href="#learn"><span aria-hidden="true">▱</span>练习</a><a data-page="library" href="#library"><span aria-hidden="true">≡</span>词库</a><a data-page="stats" href="#stats"><span aria-hidden="true">▥</span>统计</a><a data-page="settings" href="#settings"><span aria-hidden="true">⚙</span>设置</a></nav>
+<div class="rail-foot"><span>本地学习空间</span><small id="online">无需登录</small></div>
+</aside>
+<div class="workspace"><main tabindex="-1" id="view"></main><footer class="foot"><span>不学英语</span><span>词汇与学习记录留在当前浏览器</span></footer></div>
+</div>
+<p id="toast" class="toast" role="status" aria-live="polite" hidden></p>
+<dialog id="confirm" aria-labelledby="confirm-title"><form method="dialog"><h2 id="confirm-title"></h2><p id="confirm-body"></p><div class="row"><button value="cancel" class="btn" autofocus>取消</button><button value="confirm" class="btn primary" id="confirm-action">确认</button></div></form></dialog>
+<noscript>请启用 JavaScript 后再打开《不学英语》。</noscript>
+<script type="module" src="./src/app.mjs"></script></body></html>

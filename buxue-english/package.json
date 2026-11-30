@@ -1,0 +1,6 @@
+{
+ "name":"buxue-english","version":"1.0.0","private":true,"type":"module",
+ "description":"不学英语 · 本地优先的英文词汇训练应用",
+ "scripts":{"test":"node --test","serve":"node serve.mjs"},
+ "engines":{"node":">=20"}
+}
