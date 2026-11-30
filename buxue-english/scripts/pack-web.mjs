@@ -12,8 +12,13 @@ if(kind!=='web'){
  html=html.replace('<link rel="manifest" href="./manifest.webmanifest">','').replace('<body>','<body data-platform="'+kind+'">');
  if(kind==='mobile'){
   const {build}=await import('esbuild');
-  await build({entryPoints:[join(root,'mobile','bridge.mjs')],bundle:true,format:'iife',platform:'browser',target:['safari16','chrome106'],outfile:join(output,'native-bridge.js')});
-  html=html.replace('<script type="module"','<script src="./native-bridge.js"></script><script type="module"');
+  // Some iOS WebViews return octet-stream for .mjs under their local app scheme.
+  // Use a classic .js bundle and load the native bridge before the application.
+  await build({stdin:{contents:'import "./mobile/bridge.mjs"; import "./src/app.mjs";',resolveDir:root,sourcefile:'mobile-entry.mjs'},bundle:true,format:'iife',platform:'browser',target:['safari15','chrome100'],outfile:join(output,'native-app.js')});
+  const tag='<script type="module" src="./src/app.mjs"></script>';
+  if(!html.includes(tag))throw Error('未找到 Web 应用入口');
+  html=html.replace(tag,'<script src="./native-app.js"></script>');
+  await rm(join(output,'src'),{recursive:true,force:true});
  }
  await writeFile(p,html);
 }
