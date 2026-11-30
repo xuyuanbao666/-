@@ -2,9 +2,13 @@
 
 一个无需账号、可离线的英语词汇练习应用。优先复习到期词，再学新词；支持手机和电脑浏览器，不把学习记录上传到服务器。
 
+## 支持平台
+
+提供 Web/PWA、Windows、macOS、Linux、Android、iOS/iPadOS 的构建。查看[安装包类型、构建和签名说明](./docs/platforms.md)。iOS 模拟器产物不是可安装到真机的 IPA。
+
 ## 启动
 
-需要 Node.js 20 或更新版本，无第三方依赖。请先进入包含 package.json 的 `buxue-english` 项目目录。
+需要 Node.js 22 或更新版本。直接运行 Web 版无需安装依赖；打包原生版请先运行 `npm ci`。请先进入包含 package.json 的 `buxue-english` 项目目录。
 
 ```sh
 npm run serve

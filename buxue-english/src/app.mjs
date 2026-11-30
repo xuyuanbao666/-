@@ -95,7 +95,7 @@ function statistics(){
  '<section class="card"><h2>最近 7 天</h2><p class="muted">每日练过的不重复单词数</p><div class="chart">'+chart+'</div></section><div class="grid"><section class="card"><h2>错词 · '+o.wrong+'</h2><p class="muted">答错进入错词本，之后正常答对可退出。</p>'+btn('goWrong','查看错词')+'</section><section class="card"><h2>收藏 · '+o.stars+'</h2><p class="muted">收录你想额外练习的词。</p>'+btn('goStars','查看收藏')+'</section></div>';
 }
 function settings(){
- const offline=location.protocol==='file:'?'当前以文件打开，建议使用本地服务器以获得完整的离线和安装功能。':'首次在线打开时会缓存应用；如浏览器支持，可通过浏览器菜单安装。';
+ const offline=document.body.dataset.platform?'已安装在设备上，学习内容无需联网。各平台的存档彼此独立，可用 JSON 备份迁移。':location.protocol==='file:'?'当前以文件打开，建议使用本地服务器以获得完整的离线和安装功能。':'首次在线打开时会缓存应用；如浏览器支持，可通过浏览器菜单安装。';
  return pagehead('掌控自己的数据','设置','调整目标、管理词库、保存一份属于自己的备份。')+
  '<div class="grid"><section class="card"><h2>学习偏好</h2><form id="prefs"><label class="field">每日目标（1–100）<input type="number" name="goal" min="1" max="100" required value="'+state.goal+'"></label><label class="field">界面主题<select name="theme">'+selectOptions({auto:'跟随系统',light:'明亮',dark:'深色'},state.theme)+'</select></label><p><button class="btn primary">保存偏好</button></p></form></section><section class="card"><h2>安装与离线</h2><p class="muted">'+offline+'</p><p class="muted">发音依赖系统的英语语音；离线时仅系统已安装的语音可用。</p>'+(installPrompt?btn('install','安装应用','primary'):'')+'</section></div>'+
  '<section class="card"><h2>导入和导出词库</h2><p class="muted">UTF-8 的 CSV 或 TSV；前两列是英文和中文，随后可填词书、词性、例句。导入会去重，不改动已有练习记录。</p><div class="row">'+btn('wordsImport','导入 CSV／TSV','primary')+btn('wordsExport','导出词库 CSV')+btn('exampleCSV','下载示例')+'</div><details style="margin-top:12px"><summary>直接粘贴词库文本</summary><form id="pasteWords"><label class="field">CSV 或 TSV<textarea name="content" required maxlength="3000000" placeholder="en,zh,book,pos,example"></textarea></label><p><button class="btn primary">导入粘贴内容</button></p></form></details></section>'+
@@ -108,11 +108,12 @@ function render(){
  document.querySelectorAll('[data-page]').forEach(a=>{if(a.dataset.page===p)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');});
  $('#online').textContent=navigator.onLine?'无需登录':'当前离线';
 }
-function download(name,data,type='text/plain'){const u=URL.createObjectURL(new Blob([data],{type}));const a=document.createElement('a');a.href=u;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),1000);}
+function download(name,data,type='text/plain'){if(window.buxueNativeFiles?.save){window.buxueNativeFiles.save(name,data).catch(()=>toast('系统未能保存文件；请重试或使用网页端导出。'));return;}const u=URL.createObjectURL(new Blob([data],{type}));const a=document.createElement('a');a.href=u;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),1000);}
 const confirmBox=$('#confirm');
 function ask(title,body,handler,label='确认'){pendingConfirm=handler;confirmBox.returnValue='cancel';$('#confirm-title').textContent=title;$('#confirm-body').textContent=body;$('#confirm-action').textContent=label;confirmBox.showModal();}
 confirmBox.addEventListener('close',()=>{const f=pendingConfirm;pendingConfirm=null;if(confirmBox.returnValue==='confirm'&&f)f();});
 function speak(w){
+ if(w&&window.buxueNativeFiles?.speak){window.buxueNativeFiles.speak(w.en).catch(()=>toast('当前设备未能发音，请检查英语语音。'));return;}
  if(!w||!('speechSynthesis' in window)){toast('这个浏览器不支持系统发音。');return;}
  const voices=speechSynthesis.getVoices().filter(v=>/^en[-_]/i.test(v.lang));
  const available=voices.filter(v=>v.localService);
@@ -201,5 +202,5 @@ window.addEventListener('online',render);window.addEventListener('offline',rende
 window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();installPrompt=e;if(route()==='settings')render();});
 window.addEventListener('appinstalled',()=>{installPrompt=null;if(route()==='settings')render();});
 matchMedia('(prefers-color-scheme: dark)').addEventListener?.('change',updateTheme);
-if('serviceWorker' in navigator&&location.protocol!=='file:')navigator.serviceWorker.register('./sw.js').catch(()=>{});
+if(!document.body.dataset.platform&&'serviceWorker' in navigator&&location.protocol!=='file:')navigator.serviceWorker.register('./sw.js').catch(()=>{});
 render();

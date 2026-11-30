@@ -3,3 +3,10 @@ Thumbs.db
 node_modules/
 test-results/
 *.user-backup.json
+dist-web/
+dist-desktop/
+dist-mobile/
+release-desktop/
+/android/
+/ios/
+/ios-build/

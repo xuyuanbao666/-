@@ -1,0 +1,6 @@
+{
+  "appId":"com.buxueenglish.study",
+  "appName":"不学英语",
+  "webDir":"dist-mobile",
+  "server":{"hostname":"localhost","androidScheme":"https","iosScheme":"capacitor"}
+}

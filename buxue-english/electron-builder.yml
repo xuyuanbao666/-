@@ -1,0 +1,28 @@
+appId: com.buxueenglish.study
+productName: 不学英语
+artifactName: buxue-english-${version}-${os}-${arch}.${ext}
+asar: true
+npmRebuild: false
+directories:
+  output: release-desktop
+files:
+  - desktop/**
+  - dist-desktop/**
+  - '!node_modules/**'
+  - package.json
+win:
+  icon: assets/icon-512.png
+  target: [nsis]
+mac:
+  icon: assets/icon-512.png
+  target: [dmg]
+  category: public.app-category.education
+  identity: null
+linux:
+  icon: assets/icon-512.png
+  target: [AppImage]
+  category: Education
+nsis:
+  oneClick: false
+  perMachine: false
+  allowToChangeInstallationDirectory: true
