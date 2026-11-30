@@ -1,0 +1,5 @@
+{
+ "id":"./","name":"不学英语 · 单词练习簿","short_name":"不学英语","lang":"zh-CN",
+ "description":"本地优先的背单词软件","start_url":"./","scope":"./","display":"standalone","background_color":"#f2f5ee","theme_color":"#182e29",
+ "icons":[{"src":"./assets/icon-192.png","sizes":"192x192","type":"image/png","purpose":"any"},{"src":"./assets/icon-512.png","sizes":"512x512","type":"image/png","purpose":"any maskable"}]
+}

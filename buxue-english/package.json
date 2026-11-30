@@ -1,0 +1,36 @@
+{
+  "name": "buxue-english",
+  "version": "1.1.0",
+  "private": true,
+  "type": "module",
+  "description": "不学英语 · 本地优先的英文词汇训练应用",
+  "scripts": {
+    "test": "node --test",
+    "serve": "node serve.mjs",
+    "build:web": "node scripts/pack-web.mjs web",
+    "build:desktop": "node scripts/pack-web.mjs desktop && electron-builder --publish never",
+    "desktop": "node scripts/pack-web.mjs desktop && electron .",
+    "build:mobile-web": "node scripts/pack-web.mjs mobile",
+    "mobile:android": "node scripts/native-sync.mjs android",
+    "mobile:ios": "node scripts/native-sync.mjs ios"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "main": "desktop/main.cjs",
+  "dependencies": {
+    "@capacitor-community/text-to-speech": "8.0.2",
+    "@capacitor/android": "8.6.0",
+    "@capacitor/core": "8.6.0",
+    "@capacitor/filesystem": "8.1.6",
+    "@capacitor/ios": "8.6.0",
+    "@capacitor/share": "8.0.3"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "8.6.0",
+    "electron": "45.5.0",
+    "electron-builder": "26.18.0",
+    "esbuild": "0.28.2",
+    "pngjs": "7.0.0"
+  }
+}

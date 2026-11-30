@@ -1,0 +1,137 @@
+name: 不学英语 · 全平台构建
+on:
+  pull_request:
+    paths: ["buxue-english/**", ".github/workflows/buxue-platforms.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: buxue-platforms-${{ github.ref }}-${{ github.sha }}
+  cancel-in-progress: true
+
+defaults:
+  run:
+    working-directory: buxue-english
+
+jobs:
+  web:
+    name: Web / PWA
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v5
+        with:
+          node-version: "24"
+          package-manager-cache: false
+      - run: npm test
+      - run: npm run build:web
+      - uses: actions/upload-artifact@v6
+        with:
+          name: buxue-english-web
+          path: buxue-english/dist-web
+          if-no-files-found: error
+
+  desktop:
+    name: Desktop / ${{ matrix.label }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {runner: windows-2025, label: windows-x64, args: "--win nsis --x64", output: "*.exe"}
+          - {runner: macos-26, label: macos-arm64, args: "--mac dmg --arm64", output: "*.dmg"}
+          - {runner: macos-15-intel, label: macos-x64, args: "--mac dmg --x64", output: "*.dmg"}
+          - {runner: ubuntu-24.04, label: linux-x64, args: "--linux AppImage --x64", output: "*.AppImage"}
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 32
+    env:
+      CSC_IDENTITY_AUTO_DISCOVERY: "false"
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v5
+        with:
+          node-version: "24"
+          package-manager-cache: false
+      - run: npm ci --no-audit --no-fund
+      - run: npm run build:desktop -- ${{ matrix.args }}
+      - uses: actions/upload-artifact@v6
+        with:
+          name: buxue-english-${{ matrix.label }}
+          path: buxue-english/release-desktop/${{ matrix.output }}
+          if-no-files-found: error
+
+  android:
+    name: Android / Debug APK
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    env:
+      ELECTRON_SKIP_BINARY_DOWNLOAD: "1"
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v5
+        with:
+          node-version: "24"
+          package-manager-cache: false
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: "21"
+      - run: npm ci --no-audit --no-fund
+      - uses: android-actions/setup-android@v4.0.4
+        with:
+          packages: 'platform-tools platforms;android-36 build-tools;36.0.0'
+          log-accepted-android-sdk-licenses: false
+      - run: npm run mobile:android
+      - name: Build and verify test-signed APK
+        run: |
+          set -euo pipefail
+          cd android
+          bash gradlew --no-daemon :app:assembleDebug
+          apk=app/build/outputs/apk/debug/app-debug.apk
+          "$ANDROID_HOME/build-tools/36.0.0/apksigner" verify "$apk"
+          "$ANDROID_HOME/build-tools/36.0.0/aapt" dump badging "$apk" | grep -F "package: name='com.buxueenglish.study'"
+      - uses: actions/upload-artifact@v6
+        with:
+          name: buxue-english-android-debug
+          path: buxue-english/android/app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: error
+
+  ios:
+    name: iOS / iPadOS simulator
+    runs-on: macos-26
+    timeout-minutes: 40
+    env:
+      ELECTRON_SKIP_BINARY_DOWNLOAD: "1"
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v5
+        with:
+          node-version: "24"
+          package-manager-cache: false
+      - run: npm ci --no-audit --no-fund
+      - run: npm run mobile:ios
+      - name: Build app for iOS Simulator without signing
+        run: |
+          set -euo pipefail
+          xcodebuild -version
+          xcodebuild -project ios/App/App.xcodeproj -scheme App -configuration Debug \
+            -destination 'generic/platform=iOS Simulator' \
+            -derivedDataPath "$RUNNER_TEMP/buxue-ios" CODE_SIGNING_ALLOWED=NO build
+          app="$RUNNER_TEMP/buxue-ios/Build/Products/Debug-iphonesimulator/App.app"
+          test -d "$app"
+          ditto -c -k --keepParent "$app" "$RUNNER_TEMP/buxue-english-ios-simulator.zip"
+      - uses: actions/upload-artifact@v6
+        with:
+          name: buxue-english-ios-simulator
+          path: ${{ runner.temp }}/buxue-english-ios-simulator.zip
+          if-no-files-found: error
