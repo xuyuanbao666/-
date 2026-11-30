@@ -8,7 +8,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: buxue-platforms-${{ github.ref }}
+  group: buxue-platforms-${{ github.ref }}-${{ github.sha }}
   cancel-in-progress: true
 
 defaults:
@@ -85,7 +85,10 @@ jobs:
           distribution: temurin
           java-version: "21"
       - run: npm ci --no-audit --no-fund
-      - run: sdkmanager "platforms;android-36" "build-tools;36.0.0" "platform-tools"
+      - uses: android-actions/setup-android@v4.0.4
+        with:
+          packages: 'platform-tools platforms;android-36 build-tools;36.0.0'
+          log-accepted-android-sdk-licenses: false
       - run: npm run mobile:android
       - name: Build and verify test-signed APK
         run: |
