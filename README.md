@@ -66,3 +66,5 @@ npm run serve
 本项目的原创应用代码和开发文档采用 [MIT 许可证](LICENSE)，涵盖复习算法、网页、桌面与移动端适配代码。
 
 词库、例句和导入的学习材料与程序代码分开管理。MIT 许可不单独授权复用这些内容。Electron、Capacitor 及其他依赖沿用各自的许可。
+
+[移动端和桌面端声明](buxue-english/THIRD-PARTY-NOTICES.txt) 列出 Capacitor、Cordova 等组件的许可。打包时会复制到输出目录。分发桌面版时也请保留程序自带的 Electron 和 Chromium 声明。

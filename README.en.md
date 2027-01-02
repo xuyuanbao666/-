@@ -49,3 +49,5 @@ Open <http://127.0.0.1:8080/>. The front end uses JavaScript modules. See the [r
 The original study engine, web app, desktop and mobile integration code and developer documentation are covered by the [MIT License](LICENSE).
 
 Word lists, example sentences and imported learning materials are outside this software grant. Electron, Capacitor and other dependencies retain their respective licenses.
+
+The [distribution notices](buxue-english/THIRD-PARTY-NOTICES.txt) cover Capacitor, Cordova and other components. The packager includes them in the output. Keep the separate Electron and Chromium notices when distributing desktop builds.

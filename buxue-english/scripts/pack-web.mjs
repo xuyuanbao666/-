@@ -5,7 +5,7 @@ const root=resolve(dirname(fileURLToPath(import.meta.url)),'..'),kind=process.ar
 if(!['web','desktop','mobile'].includes(kind))throw Error('未知的平台');
 const output=join(root,'dist-'+kind);
 await rm(output,{recursive:true,force:true});await mkdir(output,{recursive:true});
-for(const file of ['index.html','styles.css','manifest.webmanifest','sw.js','assets','src'])await cp(join(root,file),join(output,file),{recursive:true});
+for(const file of ['index.html','styles.css','manifest.webmanifest','sw.js','assets','src','THIRD-PARTY-NOTICES.txt'])await cp(join(root,file),join(output,file),{recursive:true});
 if(kind!=='web'){
  const p=join(output,'index.html');let html=await readFile(p,'utf8');
  // Native packages already bundle all app assets; suppress browser installation UI.
