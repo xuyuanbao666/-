@@ -68,3 +68,5 @@ npm run serve
 词库、例句和导入的学习材料与程序代码分开管理。MIT 许可不单独授权复用这些内容。Electron、Capacitor 及其他依赖沿用各自的许可。
 
 [移动端和桌面端声明](buxue-english/THIRD-PARTY-NOTICES.txt) 列出 Capacitor、Cordova 等组件的许可。打包时会复制到输出目录。分发桌面版时也请保留程序自带的 Electron 和 Chromium 声明。
+
+[桌面运行库源码表](docs/ELECTRON-SOURCES.md)列出 v1.1.0 所用的 Electron、Chromium、FFmpeg、上游补丁和四个平台的动态库校验值。

@@ -51,3 +51,5 @@ The original study engine, web app, desktop and mobile integration code and deve
 Word lists, example sentences and imported learning materials are outside this software grant. Electron, Capacitor and other dependencies retain their respective licenses.
 
 The [distribution notices](buxue-english/THIRD-PARTY-NOTICES.txt) cover Capacitor, Cordova and other components. The packager includes them in the output. Keep the separate Electron and Chromium notices when distributing desktop builds.
+
+The [desktop source index](docs/ELECTRON-SOURCES.md) lists Electron, Chromium, FFmpeg, upstream patches and shared library checksums for the four v1.1.0 desktop packages.
