@@ -43,3 +43,9 @@ npm run serve
 ```
 
 Open <http://127.0.0.1:8080/>. The front end uses JavaScript modules. See the [review engine](buxue-english/src/engine.mjs), [tests](buxue-english/tests/) and [platform build notes](buxue-english/docs/platforms.md).
+
+## License
+
+The original study engine, web app, desktop and mobile integration code and developer documentation are covered by the [MIT License](LICENSE).
+
+Word lists, example sentences and imported learning materials are outside this software grant. Electron, Capacitor and other dependencies retain their respective licenses.

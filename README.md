@@ -60,3 +60,9 @@ npm run serve
 访问 <http://127.0.0.1:8080/>。页面使用 ES 模块，请通过本地服务打开。原生打包需要额外依赖，详见 [各平台构建与签名](buxue-english/docs/platforms.md)。
 
 [复习算法](buxue-english/src/engine.mjs) · [内置词书](buxue-english/src/words.mjs) · [使用与备份指南](buxue-english/README.md) · [测试](buxue-english/tests/)
+
+## 许可范围
+
+本项目的原创应用代码和开发文档采用 [MIT 许可证](LICENSE)，涵盖复习算法、网页、桌面与移动端适配代码。
+
+词库、例句和导入的学习材料与程序代码分开管理。MIT 许可不单独授权复用这些内容。Electron、Capacitor 及其他依赖沿用各自的许可。
