@@ -1,33 +1,62 @@
-# 不学英语 · 单词练习簿
+<h1 align="center">不学英语 · 单词练习簿</h1>
 
-每天先复习到期词，再学新词。内置 6 本主题词书、120 个词条，支持自建词库、翻卡、选择题和拼写练习。无需账号，进度保存在当前设备。
+<p align="center">先复习今天到期的单词，再学新词。闪卡、选择题和拼写共用一份本地进度。</p>
 
-**[下载 v1.1.0](https://github.com/xuyuanbao666/-/releases/tag/v1.1.0)** · [使用与备份](buxue-english/README.md) · [平台和签名说明](buxue-english/docs/platforms.md)
+<p align="center">
+  <a href="https://github.com/xuyuanbao666/buxue-english/releases/tag/v1.1.0">下载 v1.1.0</a> &nbsp;·&nbsp; <a href="buxue-english/README.md">词库与备份</a> &nbsp;·&nbsp; <a href="buxue-english/docs/platforms.md">打包说明</a> &nbsp;·&nbsp; <a href="README.en.md">English</a>
+</p>
 
-| 平台 | 选择哪个包 |
+<p align="center">
+  <a href="https://github.com/xuyuanbao666/buxue-english/releases/tag/v1.1.0"><img src="docs/practice.png" width="87%" alt="练习页面翻开的单词卡，配有例句和四档反馈。"></a>
+</p>
+
+## 先练一张卡
+
+打开「今日」并选择 **开始今日练习**。程序先安排到期单词，再补充新词。点「显示答案」或按空格翻面，按 `1` 到 `4` 评价记忆程度。也可以换成选择或拼写模式。
+
+| 反馈 | 下次什么时候见 |
 | --- | --- |
-| Web / PWA | Web ZIP，解压后通过本地服务器或 HTTPS 访问 |
-| Android | APK 测试包 |
-| Windows | x64 EXE |
-| macOS | 按 Intel 或 Apple Silicon 芯片选择 DMG |
-| Linux | AppImage |
-| iOS / iPadOS | 构建产物仅供模拟器使用，真机可用 Safari 打开已部署的 Web 版 |
+| 忘了 | 回到当天，继续复习 |
+| 困难 | 往回一档，间隔至少一天 |
+| 记得 | 前进一档 |
+| 很熟 | 前进两档，最多到 60 天 |
 
-## 第一次练习
+复习间隔依次为 0、1、3、7、14、30、60 天，按设备本地日期计算。选择题和拼写答对按「记得」处理，答错按「忘了」处理。内置 6 本主题词书、120 个词条，可以在「词库」里添加自己的单词。
 
-![在本地练习中翻开单词卡，查看例句和四档反馈](docs/practice.png)
+## 下载到哪台设备
 
-从「今日」开始，翻卡后按记忆程度评分。可以用空格翻面、数字键 1–4 选择。答错的单词会进入复习队列。到「统计」查看最近七天的学习量。
+从 [v1.1.0 发布页](https://github.com/xuyuanbao666/buxue-english/releases/tag/v1.1.0) 选择文件。页面提供 `SHA256SUMS.txt` 供校验。
 
-换设备前先在「设置」导出 **JSON 进度备份**。CSV 仅包含词库，不含复习记录。
+| 设备 | 选择 | 注意 |
+| --- | --- | --- |
+| 浏览器 | `web.zip` | 解压后用静态服务器打开。首次联网缓存完成后可离线练习 |
+| Windows | `win-x64.exe` | 适用于 x64 |
+| macOS | `mac-arm64.dmg` 或 `mac-x64.dmg` | 分别对应 Apple Silicon 和 Intel，构建未公证 |
+| Linux | `linux-x86_64.AppImage` | x86-64 架构 |
+| Android | `android-test.apk` | 测试签名安装包 |
+| iPhone / iPad | 已部署的 Web 版 | `ios-simulator.zip` 仅供 Xcode 模拟器，不能装到真机 |
 
-## 本地运行
+## 词库与学习进度
 
-需要 Node.js 22 或更新版本。在仓库根目录运行
+在「设置」里粘贴 UTF-8 CSV 或 TSV。英文和中文为必填项，同一词书下相同英文与释义会去重。
+
+```csv
+en,zh,book,pos,example
+make time,腾出时间,我的短语,phr.,I make time for reading on Sundays.
+```
+
+**换设备请导出 JSON 备份。** CSV 只迁移词库。学习进度、错词和收藏保存在当前设备，恢复前先保留目标设备上的记录。
+
+## 从源码运行
+
+使用 Node.js 22 或更新版本。从仓库根目录进入包含 `package.json` 的子目录。浏览器版无需安装第三方依赖。
 
 ```sh
 cd buxue-english
+npm test
 npm run serve
 ```
 
-打开 <http://127.0.0.1:8080/>。第一次使用时等页面加载并缓存完成，再离线练习。
+访问 <http://127.0.0.1:8080/>。页面使用 ES 模块，请通过本地服务打开。原生打包需要额外依赖，详见 [各平台构建与签名](buxue-english/docs/platforms.md)。
+
+[复习算法](buxue-english/src/engine.mjs) · [内置词书](buxue-english/src/words.mjs) · [使用与备份指南](buxue-english/README.md) · [测试](buxue-english/tests/)
